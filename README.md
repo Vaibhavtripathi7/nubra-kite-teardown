@@ -1,6 +1,6 @@
 # Nubra vs Zerodha Kite: what traders complain about
 
-*Vaibhav Tripathi · December 2026 · Zerodha Kite user and investor*
+*Vaibhav Tripathi · December 2026 
 
 **Finding:** Kite's complaints come *before* the first trade: account opening, KYC, login. Nubra's two most-upvoted complaints are about getting *out* of a trade. Nubra's own reply says one-tap exit already exists, so the gap is **discoverability**, not a missing feature. For options traders, a slow exit costs money.
 

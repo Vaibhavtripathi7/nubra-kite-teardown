@@ -1,86 +1,134 @@
-# Nubra vs Zerodha Kite: what traders complain about
+# Nubra vs Zerodha Kite: What Traders Complain About
 
-*Vaibhav Tripathi · December 2026 
+A teardown of recent Play Store reviews, with one product fix and how to measure it.
 
-**Finding:** Kite's complaints come *before* the first trade: account opening, KYC, login. Nubra's two most-upvoted complaints are about getting *out* of a trade. Nubra's own reply says one-tap exit already exists, so the gap is **discoverability**, not a missing feature. For options traders, a slow exit costs money.
+## Summary
 
----
+I read 31 recent Google Play reviews (18 for Nubra, 13 for Kite), tagged each by theme and weighted Nubra's by "helpful" votes.
 
-## 1. Method
+- Nubra's two most-upvoted complaints (9 and 5 votes) are about exiting a position and editing stop-loss/target. Nubra's own reply says one-tap exit already exists, so the gap is discoverability, not a missing feature.
+- Half of Kite's specific complaints (3 of 6) come before the first trade: account opening, KYC and login.
+- Proposed fix: make exiting one obvious action, with one confirmation that cancels linked orders and exits, and let stop-loss and target be edited independently.
+- Success metric: median and p90 time from opening the position screen to the exit order being confirmed.
 
-- Read the most recent Google Play reviews for both apps (sorted by *Most recent*):
-  - **Nubra:** 18 reviews, 22 Oct – 26 Nov 2026, store rating 4.2
-  - **Kite:** 13 reviews, 1 – 2 Dec 2026, store rating 4.4
-- Tagged each review with one theme, or two where it raised two separate issues.
-- Weighted each Nubra review by its "helpful" votes to see which problems other users agree with.
-- Nubra gets far fewer reviews, so its 18 span about five weeks, while Kite's 13 span two days.
+## 1. Why this matters
 
-**Limits:** this is a small, recent sample. Read the counts as directional, not statistically significant. Store reviews also over-represent unhappy users.
+Nubra is built for options traders. In options, the price of a contract moves much faster than the stock under it, so the moment a trader wants out is the moment a slow or confusing flow costs the most money. A broker can win on low brokerage and still lose those users if exiting feels risky.
 
-## 2. What the reviews say
+## 2. Method
+
+- Read the most recent Play Store reviews for each app, sorted by *Most recent*.
+
+  | | Nubra | Kite |
+  |---|---|---|
+  | Reviews read | 18 | 13 |
+  | Date range | 22 Oct – 26 Nov 2026 | 1 – 2 Dec 2026 |
+  | Store rating | 4.2 | 4.4 |
+
+- Tagged each review with one theme, or two if it raised two separate issues.
+- Used "helpful" votes to see which Nubra problems other users agree with.
+
+> **Limits.** This is a small, recent sample, so the counts are directional, not statistically significant. Store reviews over-represent unhappy users. Nubra gets far fewer reviews, so its 18 span about five weeks while Kite's 13 span two days.
+
+## 3. What the reviews say
+
+![Reviews per theme: Nubra vs Kite](themes.png)
+
+<details>
+<summary>Same data as a table</summary>
 
 | Theme | Nubra (18) | Kite (13) |
-|---|---:|---:|
+|---|---|---|
 | Generic praise ("good", "excellent") | 6 | 6 |
-| Order, exit and SL/TP flow | **3** | 0 |
+| Account opening, KYC, login, settings | 4 | 3 |
+| Order, exit and SL/TP flow | 3 | 0 |
 | Lag, crashes, chart sync | 3 | 1 |
-| Account opening, KYC, login, account settings | 4 | 3 |
 | Brokerage or P&L clarity | 2 | 0 |
 | Withdrawals | 0 | 1 |
 | Feature request (indicator) | 0 | 1 |
 | Vague complaint | 1 | 1 |
 
+</details>
+
 *One Nubra review mentions both lag and brokerage, so it is counted under each.*
 
-### Most-upvoted Nubra reviews
+### The Nubra reviews other users agree with most
 
-| Helpful votes | Rating | Issue |
-|---:|:--:|---|
-| 9 | 5★ | Modifying a stop-loss needs several taps and a confirmation popup, and SL can't be changed without also modifying the target. Asks for independent, single-action SL/TP edits. |
-| 5 | 1★ | No reliable stop-loss; to exit, the pending order has to be cancelled first. "In options trading, every second matters." |
-| 4 | 1★ | Keeps asking for KYC on an active account; sometimes can't log in; plans to close the account. |
+![Most-upvoted Nubra complaints](helpful_votes.png)
+
+| Helpful votes | Rating | What the user said (paraphrased) |
+|---|---|---|
+| 9 | 5★ | Changing a stop-loss takes several taps and a confirmation popup, and SL can't be changed without also touching the target. Wants SL and TP editable independently, in one action. |
+| 5 | 1★ | Exiting needs the pending order cancelled first; "every second matters" in options. |
+| 4 | 1★ | Keeps asking for KYC on an active account; sometimes can't log in. |
 | 3 | 1★ | A section still locked a week after linking a bank account; no response from support. |
 
-## 3. Findings
+## 4. Findings
 
-1. **Exiting a position is Nubra's highest-signal problem.** The two most-upvoted reviews (9 and 5 votes) are both about exiting or protecting a position, which is the moment that matters most to the options traders Nubra is built for.
-2. **The feature exists, but users can't find it.** Nubra's reply to the 5-vote review says one-tap exit is already in the app. A feature users can't find in a fast market works like a missing one.
-3. **Order-entry errors come after the user acts, not before.** One review describes setting a limit as a percentage in order preferences, then getting "enter price as a multiple of 0.05". The tick-size rule was enforced only after the user had committed.
-4. **Kite's complaints come before the first trade.** Its concrete complaints are account opening (₹1 penny-drop loop with a black screen, an application rejected 7–8 times), a login captcha and withdrawals. Its trading flow drew almost no complaints in this sample.
-5. **Nubra locks its interface until KYC is complete.** One reviewer took this as a sign of a scam. A new user can't see the option chain or the strategy builder, the reasons to pick Nubra, before handing over documents.
-6. **Low brokerage is Nubra's most-praised point, but the pricing model surprises people.** One user paid ₹200 on Nubra against ₹20 on Kite for the same order, because of per-lot vs per-order charging. Another found P&L confusing across several scalping trades and asked for P&L per trade.
+### 1. Exiting a position is Nubra's highest-signal problem
+The two most-upvoted reviews are both about getting out of, or protecting, a position. Even the 5★ reviewer took the time to complain about it.
 
-## 4. Proposed fix: make exiting one obvious action
+### 2. The feature exists; users can't find it
+Nubra's reply to the 5-vote review says the app already has one-tap exit. Nubra also offers stop-loss and target directly on its charts, and Flexi Orders for pre-set exit conditions. The tools are there; the reviews say the path to them is not obvious. A feature users can't find during a fast market works like a missing one.
 
-- On the position card, make **Exit** the most prominent action. One confirmation cancels linked pending orders and places the exit.
-- Let users edit **stop-loss and target independently**, inline on the position, with no extra popup.
-- Snap prices to the tick size, or show the valid tick before submit, instead of returning an error after.
+### 3. Order errors appear after the user acts, not before
+A user set a limit as a percentage in order preferences and then got *"enter price as a multiple of 0.05"*. The tick-size rule was checked only after the user had committed.
 
-### How I'd measure it
+### 4. Half of Kite's specific complaints come before the first trade
+3 of its 6 specific complaints are about access: account opening (a ₹1 penny-drop loop ending on a black screen, an application rejected 7–8 times) and a login captcha. The other 3 are chart loading, a withdrawal delay and a request for an indicator. Kite's order and exit flow drew no complaints in this sample.
 
-| Metric | Type | Why |
+### 5. Nubra locks the app until KYC is complete, and that costs trust
+One reviewer read the locked interface as a sign of a scam. A new user can't see the option chain or the strategy builder, the reasons to choose Nubra, before handing over documents.
+
+### 6. Low brokerage is Nubra's most-praised point, but users can end up on the wrong plan
+Nubra lets each user choose ₹5 per lot or ₹20 per order. One user paid ₹200 on Nubra against ₹20 on Kite for the same order: that matches a 40-lot order on the per-lot plan. Per lot is cheaper only up to 4 lots an order; above that, the per-order plan wins. Another user found P&L confusing across several scalping trades and asked for P&L per trade.
+
+*Idea:* show the brokerage under both plans on the order screen, and suggest switching once a user's orders regularly exceed 4 lots. It turns the customisable plan from a surprise into a reason to trust Nubra.
+
+## 5. Proposed fix: make exiting one obvious action
+
+```mermaid
+flowchart LR
+  subgraph Today["Today, as I read the reviews"]
+    A1[Open position screen] --> A2[Find pending order] --> A3[Cancel it] --> A4[Confirm] --> A5[Exit] --> A6[Confirm]
+  end
+  subgraph Proposed
+    B1[Open position screen] --> B2["Exit (cancels linked orders)"] --> B3[Confirm once]
+  end
+```
+
+1. **Exit is the most prominent action on every position card.** One confirmation cancels linked pending orders and places the exit. The cancel must be confirmed before the exit is sent, so a stop-loss that triggers in between can't cause a double exit.
+2. **Stop-loss and target can be edited independently**, inline on the position, with no extra popup.
+3. **Prices snap to the valid tick size** before submit, instead of an error after.
+
+## 6. How I'd measure it
+
+| Metric | Type | What it tells us |
 |---|---|---|
-| Median time from tapping Exit to the exit order confirmed | Primary | The core speed promise to options traders |
+| Median and p90 time from opening the position screen to the exit order confirmed | Primary | The speed promise to options traders. p90 catches the slow cases that cost the most |
 | % of exits where the user cancels a pending order first | Primary | Should fall close to 0 if the fix works |
-| SL/TP modify flows started but abandoned | Secondary | Friction in the modify flow |
-| Order rejections for invalid tick size, per 1,000 orders | Secondary | Errors caught before vs after submit |
+| SL/TP edit flows started but abandoned | Secondary | Friction left in the modify flow |
+| Tick-size rejections per 1,000 orders | Secondary | Errors prevented before submit |
 | Support tickets and reviews mentioning exit or stop-loss | Lagging | Whether users notice the change |
 | Order failure rate and latency at market open | Guardrail | The new exit must not slow the order path |
+| Unintended cancels and double exits | Guardrail | One-tap exit must never cancel an order the user wanted, or exit twice |
 
-**Rollout:** ship to a percentage of active F&O users first, then compare time-to-exit and cancel-first rate against a control group over two weekly expiries.
+Timing starts when the user opens the position screen, not when Exit is tapped, so users who cancel a pending order first are still counted.
 
-## 5. Second opportunity: a read-only preview before KYC
+**Rollout.** Release to a percentage of active F&O users first, then compare time-to-exit and the cancel-first rate against a control group over two weeks of expiries before going to 100%.
+
+## 7. A second opportunity: let people look before KYC
 
 Let a new user browse the option chain and strategy builder on delayed data before KYC, with a clear "complete KYC to trade" step.
 
-| Metric | Why |
+| Metric | What it tells us |
 |---|---|
-| Install → KYC-started and KYC-started → KYC-complete conversion | Shows whether the preview pulls people into onboarding |
+| Install → KYC-started → KYC-complete conversion | Whether the preview pulls people into onboarding |
 | Day-7 first-trade rate for new accounts | Whether preview users actually trade |
-| Reviews mentioning "fake", "scam" or locked screens | The trust signal from the review above |
+| Reviews mentioning "fake", "scam" or locked screens | The trust signal behind finding 5 |
 
-## 6. What I would check next
+## 8. What I'd check next
 
-- Repeat the tagging on 100+ reviews per app, including iOS, to test whether the pattern holds.
-- Test the exit flow hands-on on both apps during market hours: taps and seconds to exit a two-leg options position.
-- Read Nubra's support FAQ and app tour, to see where one-tap exit is explained today.
+- Test the exit and SL/TP flows hands-on, on both apps, during market hours: taps and seconds to exit a two-leg options position.
+- Repeat the tagging on 100+ reviews per app, iOS included, to see whether the pattern holds.
+- Read Nubra's help centre and app tour to see where one-tap exit is explained today.
